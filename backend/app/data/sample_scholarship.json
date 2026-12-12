@@ -1,0 +1,114 @@
+{
+  "scheme_id": "haqbridge-sample-scholarship-2026",
+  "scheme_name": "HaqBridge Sample Student Scholarship",
+  "version": "1.0.0",
+  "demonstration_only": true,
+  "disclaimer_label": "Fictional demonstration scheme — not an official government scholarship.",
+  "description": "A fictional student scholarship configuration designed to demonstrate cross-document discrepancy detection, evidence-based root-cause reasoning, and revalidation.",
+  "required_document_types": [
+    "scholarship_application",
+    "income_certificate"
+  ],
+  "optional_document_types": [
+    "identity_document",
+    "enrollment_certificate",
+    "residence_certificate",
+    "rejection_notice"
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE_NAME_CONSISTENCY",
+      "title": "Consistent Applicant Name",
+      "description": "Applicant name should match consistently across the scholarship application and supporting documents. Minor spelling or initial differences require human review.",
+      "rule_type": "cross_document_name",
+      "parameters": {
+        "minor_diff_severity": "warning",
+        "major_diff_severity": "critical"
+      },
+      "severity": "warning",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_DOB_CONSISTENCY",
+      "title": "Consistent Date of Birth",
+      "description": "Date of birth should be consistent wherever it appears across application and identity or supporting records.",
+      "rule_type": "cross_document_dob",
+      "parameters": {},
+      "severity": "critical",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_INCOME_CONSISTENCY",
+      "title": "Consistent Annual Household Income",
+      "description": "Annual household income declared in the application must match the income certificate for compatible reporting periods and currencies.",
+      "rule_type": "cross_document_income",
+      "parameters": {
+        "tolerance_amount": 0
+      },
+      "severity": "critical",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_INCOME_THRESHOLD",
+      "title": "Sample Annual Income Ceiling",
+      "description": "Confirmed annual household income should not exceed the fictional sample scheme ceiling of INR 2,50,000. This is a demonstration-rule check, not an official eligibility decision.",
+      "rule_type": "threshold_max",
+      "parameters": {
+        "max_annual_income": 250000,
+        "currency": "INR"
+      },
+      "severity": "critical",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_CERTIFICATE_EXPIRY",
+      "title": "Certificate Validity at Evaluation Date",
+      "description": "Supporting income certificate must not be expired as of the applicable evaluation date (application submission date for historical checks, or current date for current readiness).",
+      "rule_type": "certificate_expiry",
+      "parameters": {
+        "target_document_types": ["income_certificate", "residence_certificate"]
+      },
+      "severity": "critical",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_REQUIRED_DOCUMENTS",
+      "title": "Required Supporting Documents Present",
+      "description": "Both a scholarship application and an income certificate must be included in the case. Identity and enrollment documents are optional in this primary demo configuration.",
+      "rule_type": "required_documents",
+      "parameters": {
+        "required_types": ["scholarship_application", "income_certificate"]
+      },
+      "severity": "critical",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_DOCUMENT_TYPE_VALIDITY",
+      "title": "Valid Document Classification",
+      "description": "Uploaded documents should have a recognized document type matching their intended slot; unknown or uncertain classifications require human verification.",
+      "rule_type": "document_type_check",
+      "parameters": {},
+      "severity": "warning",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    },
+    {
+      "rule_id": "RULE_ISSUE_BEFORE_SUBMISSION",
+      "title": "Certificate Issued Prior to Original Submission",
+      "description": "Supporting certificates used for the original application should be issued on or before the submission date. Later corrected certificates support reapplication or correction review rather than proving prior existence.",
+      "rule_type": "issue_date_vs_submission",
+      "parameters": {
+        "target_document_types": ["income_certificate", "residence_certificate"]
+      },
+      "severity": "warning",
+      "demonstration_only": true,
+      "label": "Fictional demonstration rule"
+    }
+  ]
+}
